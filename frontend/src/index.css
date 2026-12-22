@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fresh-green: #228B22;
+  --color-fresh-dark: #165e16;
+  --color-fresh-light: #e7f4e4;
+  --color-brand-bg: #F5FAF2;
+  --color-brand-accent: #FF9800;
+  --color-brand-accent-dark: #e68900;
+  --color-brand-ink: #172817;
+  --color-brand-charcoal: #374151;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #F5FAF2;
+    color: #172817;
+    overflow-x: clip;
+  }
+
+  button, a, select {
+    cursor: pointer;
+  }
+}
+
+/* Modern validation feedback only after user interaction */
+input:user-invalid,
+textarea:user-invalid,
+select:user-invalid {
+  border-color: #dc2626 !important;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+/* Glass / Framer-inspired subtle utility classes */
+.nf-glass {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.nf-card-shadow {
+  box-shadow: 0 10px 30px -12px rgba(22, 94, 22, 0.12), 0 2px 6px rgba(22, 94, 22, 0.04);
+}
+
+.nf-card-hover {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nf-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -14px rgba(22, 94, 22, 0.18), 0 4px 12px rgba(22, 94, 22, 0.06);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #edf5ea;
+}
+::-webkit-scrollbar-thumb {
+  background: #9cc499;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #228B22;
+}
